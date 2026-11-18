@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TorneoFácil</string>
+
+    <string name="menu_equipos">Ver equipos</string>
+    <string name="menu_registrar">Registrar equipo</string>
+    <string name="menu_partido">Programar partido</string>
+
+    <string name="inicio_titulo">TorneoFácil</string>
+    <string name="inicio_subtitulo">Organiza tus torneos amateur</string>
+    <string name="btn_ver_equipos">Ver equipos</string>
+    <string name="btn_registrar_equipo">Registrar equipo</string>
+    <string name="btn_programar_partido">Programar partido</string>
+
+    <string name="registro_titulo">Registrar equipo</string>
+    <string name="hint_nombre_equipo">Nombre del equipo</string>
+    <string name="label_deporte">Deporte</string>
+    <string name="label_nivel">Nivel</string>
+    <string name="nivel_principiante">Principiante</string>
+    <string name="nivel_intermedio">Intermedio</string>
+    <string name="nivel_avanzado">Avanzado</string>
+    <string name="check_reglas">Acepto el reglamento del torneo</string>
+    <string name="switch_notificaciones">Recibir notificaciones de partidos</string>
+    <string name="btn_guardar">Guardar</string>
+    <string name="error_nombre_vacio">Escribe el nombre del equipo</string>
+    <string name="error_nivel">Elige un nivel</string>
+    <string name="error_reglas">Debes aceptar el reglamento</string>
+    <string name="msg_equipo_guardado">Equipo registrado (aún no se guarda en ninguna base)</string>
+
+    <string-array name="deportes">
+        <item>Fútbol</item>
+        <item>Vóley</item>
+        <item>Básquet</item>
+        <item>Futsal</item>
+    </string-array>
+
+    <string name="partido_titulo">Programar partido</string>
+    <string name="label_local">Equipo local</string>
+    <string name="label_visitante">Equipo visitante</string>
+    <string name="hint_fecha">Fecha (dd/mm/aaaa)</string>
+    <string name="hint_lugar">Lugar del partido</string>
+    <string name="switch_recordatorio">Enviar recordatorio</string>
+    <string name="btn_programar">Programar</string>
+    <string name="error_fecha_vacia">Escribe la fecha</string>
+    <string name="error_lugar_vacio">Escribe el lugar</string>
+    <string name="error_mismo_equipo">El local y el visitante no pueden ser el mismo</string>
+    <string name="msg_partido_programado">Partido programado (solo de prueba)</string>
+
+    <string name="equipos_titulo">Equipos inscritos</string>
+    <string name="detalle_titulo">Detalle del equipo</string>
+    <string name="detalle_deporte">Deporte: %1$s</string>
+    <string name="detalle_nivel">Nivel: %1$s</string>
+    <string name="detalle_integrantes">Integrantes: %1$d</string>
+    <string name="fila_info">%1$s · %2$d integrantes</string>
+</resources>

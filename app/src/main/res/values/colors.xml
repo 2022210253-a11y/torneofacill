@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="verde_torneo">#2E7D32</color>
+    <color name="verde_oscuro">#1B5E20</color>
+    <color name="gris_texto">#555555</color>
+    <color name="blanco">#FFFFFF</color>
+</resources>
