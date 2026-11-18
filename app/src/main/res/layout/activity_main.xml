@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvTituloInicio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/inicio_titulo"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="@color/verde_oscuro" />
+
+    <TextView
+        android:id="@+id/tvSubtituloInicio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:text="@string/inicio_subtitulo"
+        android:textColor="@color/gris_texto" />
+
+    <Button
+        android:id="@+id/btnVerEquipos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_ver_equipos" />
+
+    <Button
+        android:id="@+id/btnRegistrarEquipo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_registrar_equipo" />
+
+    <Button
+        android:id="@+id/btnProgramarPartido"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_programar_partido" />
+
+</LinearLayout>
