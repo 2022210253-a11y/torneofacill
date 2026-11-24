@@ -13,50 +13,48 @@ import com.udh.torneofacil.model.Equipo;
 
 import java.util.List;
 
-public class EquipoAdapter extends RecyclerView.Adapter<EquipoAdapter.EquipoViewHolder> {
+public class EquipoAdapter extends RecyclerView.Adapter<EquipoAdapter.Fila> {
 
     public interface AlPulsar {
-        void equipoPulsado(Equipo equipo);
+        void alPulsar(Equipo equipo);
     }
 
-    private List<Equipo> equipos;
-    private AlPulsar listener;
+    private final List<Equipo> lista;
+    private final AlPulsar oyente;
 
-    public EquipoAdapter(List<Equipo> equipos, AlPulsar listener) {
-        this.equipos = equipos;
-        this.listener = listener;
+    public EquipoAdapter(List<Equipo> lista, AlPulsar oyente) {
+        this.lista = lista;
+        this.oyente = oyente;
     }
 
     @NonNull
     @Override
-    public EquipoViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public Fila onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_equipo, parent, false);
-        return new EquipoViewHolder(vista);
+        return new Fila(vista);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull EquipoViewHolder holder, int position) {
-        Equipo equipo = equipos.get(position);
-        holder.tvNombreFila.setText(equipo.getNombre());
-        holder.tvInfoFila.setText(holder.itemView.getContext()
-                .getString(R.string.fila_info, equipo.getDeporte(), equipo.getIntegrantes()));
-        holder.itemView.setOnClickListener(v -> listener.equipoPulsado(equipo));
+    public void onBindViewHolder(@NonNull Fila fila, int posicion) {
+        Equipo equipo = lista.get(posicion);
+        fila.tvNombre.setText(equipo.getNombre());
+        fila.tvInfo.setText(equipo.getDeporte() + " · " + equipo.getIntegrantes() + " integrantes");
+        fila.itemView.setOnClickListener(v -> oyente.alPulsar(equipo));
     }
 
     @Override
     public int getItemCount() {
-        return equipos.size();
+        return lista.size();
     }
 
-    static class EquipoViewHolder extends RecyclerView.ViewHolder {
-        TextView tvNombreFila;
-        TextView tvInfoFila;
+    static class Fila extends RecyclerView.ViewHolder {
+        TextView tvNombre, tvInfo;
 
-        EquipoViewHolder(@NonNull View itemView) {
-            super(itemView);
-            tvNombreFila = itemView.findViewById(R.id.tvNombreFila);
-            tvInfoFila = itemView.findViewById(R.id.tvInfoFila);
+        Fila(View vista) {
+            super(vista);
+            tvNombre = vista.findViewById(R.id.tvNombreFila);
+            tvInfo = vista.findViewById(R.id.tvInfoFila);
         }
     }
 }
