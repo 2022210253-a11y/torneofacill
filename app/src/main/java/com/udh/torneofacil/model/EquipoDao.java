@@ -17,12 +17,16 @@ public interface EquipoDao {
     @Query("SELECT * FROM equipo ORDER BY nombre")
     List<Equipo> obtenerTodos();
 
-    @Query("SELECT * FROM equipo WHERE nombre = :nombre LIMIT 1")
+    @Query("SELECT * FROM equipo WHERE nombre = :nombre COLLATE NOCASE LIMIT 1")
     Equipo buscarPorNombre(String nombre);
+
+    @Query("SELECT * FROM equipo WHERE id = :id LIMIT 1")
+    Equipo buscarPorId(int id);
 
     @Update
     void actualizar(Equipo equipo);
 
     @Delete
     void eliminar(Equipo equipo);
+
 }

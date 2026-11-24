@@ -25,7 +25,7 @@
     <string name="error_nombre_vacio">Escribe el nombre del equipo</string>
     <string name="error_nivel">Elige un nivel</string>
     <string name="error_reglas">Debes aceptar el reglamento</string>
-    <string name="msg_equipo_guardado">Equipo registrado (aún no se guarda en ninguna base)</string>
+    <string name="msg_equipo_guardado">Equipo guardado correctamente</string>
 
     <string-array name="deportes">
         <item>Fútbol</item>
@@ -52,4 +52,15 @@
     <string name="detalle_nivel">Nivel: %1$s</string>
     <string name="detalle_integrantes">Integrantes: %1$d</string>
     <string name="fila_info">%1$s · %2$d integrantes</string>
+
+    <string name="hint_integrantes">Número de integrantes</string>
+    <string name="error_integrantes">Los integrantes deben ser entre 5 y 30</string>
+    <string name="error_equipo_repetido">Ya existe un equipo con ese nombre</string>
+    <string name="lista_vacia">Todavía no hay equipos inscritos</string>
+    <string name="detalle_btn_eliminar">Eliminar equipo</string>
+    <string name="dialogo_eliminar_titulo">Eliminar equipo</string>
+    <string name="dialogo_eliminar_mensaje">¿Seguro que quieres eliminar este equipo?</string>
+    <string name="dialogo_cancelar">Cancelar</string>
+    <string name="dialogo_confirmar">Eliminar</string>
+    <string name="msg_equipo_eliminado">Equipo eliminado</string>
 </resources>
