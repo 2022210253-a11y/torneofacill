@@ -5,6 +5,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.Switch;
@@ -13,15 +14,17 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.udh.torneofacil.R;
+import com.udh.torneofacil.logica.EquipoServicio;
 
 public class RegistroEquipoActivity extends AppCompatActivity {
 
-    private EditText etNombreEquipo;
+    private EditText etNombreEquipo, etIntegrantes;
     private Spinner spDeporte;
     private RadioGroup rgNivel;
     private Switch swNotificaciones;
     private CheckBox cbReglas;
     private Button btnGuardarEquipo;
+    private EquipoServicio servicio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,7 +32,10 @@ public class RegistroEquipoActivity extends AppCompatActivity {
         setContentView(R.layout.activity_registro_equipo);
         setTitle(R.string.registro_titulo);
 
+        servicio = new EquipoServicio(this);
+
         etNombreEquipo = findViewById(R.id.etNombreEquipo);
+        etIntegrantes = findViewById(R.id.etIntegrantes);
         spDeporte = findViewById(R.id.spDeporte);
         rgNivel = findViewById(R.id.rgNivel);
         swNotificaciones = findViewById(R.id.swNotificaciones);
@@ -46,9 +52,14 @@ public class RegistroEquipoActivity extends AppCompatActivity {
 
     private void guardar() {
         String nombre = etNombreEquipo.getText().toString().trim();
+        String textoIntegrantes = etIntegrantes.getText().toString().trim();
 
         if (nombre.isEmpty()) {
             etNombreEquipo.setError(getString(R.string.error_nombre_vacio));
+            return;
+        }
+        if (textoIntegrantes.isEmpty()) {
+            etIntegrantes.setError(getString(R.string.error_integrantes));
             return;
         }
         if (rgNivel.getCheckedRadioButtonId() == -1) {
@@ -60,8 +71,21 @@ public class RegistroEquipoActivity extends AppCompatActivity {
             return;
         }
 
-        // por ahora no se guarda nada, solo avisamos
-        Toast.makeText(this, R.string.msg_equipo_guardado, Toast.LENGTH_LONG).show();
-        finish();
+        String deporte = spDeporte.getSelectedItem().toString();
+        RadioButton elegido = findViewById(rgNivel.getCheckedRadioButtonId());
+        String nivel = elegido.getText().toString();
+        int integrantes = Integer.parseInt(textoIntegrantes);
+
+        // las reglas del torneo las revisa el servicio
+        int resultado = servicio.registrar(nombre, deporte, nivel, integrantes);
+
+        if (resultado == EquipoServicio.INTEGRANTES_INVALIDOS) {
+            etIntegrantes.setError(getString(R.string.error_integrantes));
+        } else if (resultado == EquipoServicio.NOMBRE_REPETIDO) {
+            etNombreEquipo.setError(getString(R.string.error_equipo_repetido));
+        } else {
+            Toast.makeText(this, R.string.msg_equipo_guardado, Toast.LENGTH_LONG).show();
+            finish();
+        }
     }
 }
