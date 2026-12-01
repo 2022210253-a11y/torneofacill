@@ -11,7 +11,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.udh.torneofacil.R;
-import com.udh.torneofacil.model.DatosEjemplo;
+import com.udh.torneofacil.logica.EquipoServicio;
+import com.udh.torneofacil.logica.PartidoServicio;
 import com.udh.torneofacil.model.Equipo;
 
 import java.util.ArrayList;
@@ -23,6 +24,8 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
     private EditText etFecha, etLugar;
     private Switch swRecordatorio;
     private Button btnProgramar;
+    private PartidoServicio partidoServicio;
+    private List<Equipo> equipos;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,9 +40,18 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
         swRecordatorio = findViewById(R.id.swRecordatorio);
         btnProgramar = findViewById(R.id.btnProgramar);
 
-        // los nombres de los equipos salen de la lista de ejemplo
+        partidoServicio = new PartidoServicio(this);
+
+        // los equipos salen de la base de datos
+        equipos = new EquipoServicio(this).listar();
+        if (equipos.size() < 2) {
+            Toast.makeText(this, R.string.error_pocos_equipos, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
         List<String> nombres = new ArrayList<>();
-        for (Equipo e : DatosEjemplo.obtenerEquipos()) {
+        for (Equipo e : equipos) {
             nombres.add(e.getNombre());
         }
         ArrayAdapter<String> adaptador = new ArrayAdapter<>(
@@ -62,12 +74,21 @@ public class ProgramarPartidoActivity extends AppCompatActivity {
             etLugar.setError(getString(R.string.error_lugar_vacio));
             return;
         }
-        if (spLocal.getSelectedItemPosition() == spVisitante.getSelectedItemPosition()) {
-            Toast.makeText(this, R.string.error_mismo_equipo, Toast.LENGTH_SHORT).show();
-            return;
-        }
 
-        Toast.makeText(this, R.string.msg_partido_programado, Toast.LENGTH_LONG).show();
-        finish();
+        Equipo local = equipos.get(spLocal.getSelectedItemPosition());
+        Equipo visitante = equipos.get(spVisitante.getSelectedItemPosition());
+
+        // las reglas del partido las revisa el servicio
+        int resultado = partidoServicio.programar(local.getId(), visitante.getId(),
+                fecha, lugar, swRecordatorio.isChecked());
+
+        if (resultado == PartidoServicio.MISMO_EQUIPO) {
+            Toast.makeText(this, R.string.error_mismo_equipo, Toast.LENGTH_SHORT).show();
+        } else if (resultado == PartidoServicio.EQUIPO_OCUPADO) {
+            Toast.makeText(this, R.string.error_equipo_ocupado, Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(this, R.string.msg_partido_programado, Toast.LENGTH_LONG).show();
+            finish();
+        }
     }
 }
