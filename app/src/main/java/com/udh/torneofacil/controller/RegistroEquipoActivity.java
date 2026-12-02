@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.udh.torneofacil.R;
 import com.udh.torneofacil.logica.EquipoServicio;
+import com.udh.torneofacil.model.Equipo;
 
 public class RegistroEquipoActivity extends AppCompatActivity {
 
@@ -25,6 +26,7 @@ public class RegistroEquipoActivity extends AppCompatActivity {
     private CheckBox cbReglas;
     private Button btnGuardarEquipo;
     private EquipoServicio servicio;
+    private Equipo equipoEditar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +50,30 @@ public class RegistroEquipoActivity extends AppCompatActivity {
         spDeporte.setAdapter(adaptador);
 
         btnGuardarEquipo.setOnClickListener(v -> guardar());
+
+        // modo edicion: si llega un id, se cargan los datos del equipo en el formulario
+        int idEditar = getIntent().getIntExtra("id", -1);
+        if (idEditar != -1) {
+            equipoEditar = servicio.buscarPorId(idEditar);
+        }
+        if (equipoEditar != null) {
+            setTitle(R.string.registro_titulo_editar);
+            btnGuardarEquipo.setText(R.string.btn_actualizar_equipo);
+            cbReglas.setChecked(true);
+            etNombreEquipo.setText(equipoEditar.getNombre());
+            etIntegrantes.setText(String.valueOf(equipoEditar.getIntegrantes()));
+            for (int i = 0; i < spDeporte.getCount(); i++) {
+                if (spDeporte.getItemAtPosition(i).toString().equals(equipoEditar.getDeporte())) {
+                    spDeporte.setSelection(i);
+                }
+            }
+            for (int i = 0; i < rgNivel.getChildCount(); i++) {
+                RadioButton rb = (RadioButton) rgNivel.getChildAt(i);
+                if (rb.getText().toString().equals(equipoEditar.getNivel())) {
+                    rb.setChecked(true);
+                }
+            }
+        }
     }
 
     private void guardar() {
@@ -77,14 +103,17 @@ public class RegistroEquipoActivity extends AppCompatActivity {
         int integrantes = Integer.parseInt(textoIntegrantes);
 
         // las reglas del torneo las revisa el servicio
-        int resultado = servicio.registrar(nombre, deporte, nivel, integrantes);
+        int resultado = (equipoEditar == null)
+                ? servicio.registrar(nombre, deporte, nivel, integrantes)
+                : servicio.actualizar(equipoEditar, nombre, deporte, nivel, integrantes);
 
         if (resultado == EquipoServicio.INTEGRANTES_INVALIDOS) {
             etIntegrantes.setError(getString(R.string.error_integrantes));
         } else if (resultado == EquipoServicio.NOMBRE_REPETIDO) {
             etNombreEquipo.setError(getString(R.string.error_equipo_repetido));
         } else {
-            Toast.makeText(this, R.string.msg_equipo_guardado, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, equipoEditar == null ? R.string.msg_equipo_guardado
+                    : R.string.msg_equipo_actualizado, Toast.LENGTH_LONG).show();
             finish();
         }
     }

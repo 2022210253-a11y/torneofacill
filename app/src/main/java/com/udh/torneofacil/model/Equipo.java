@@ -24,7 +24,14 @@ public class Equipo {
     public void setId(int id) { this.id = id; }
 
     public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
     public String getDeporte() { return deporte; }
+    public void setDeporte(String deporte) { this.deporte = deporte; }
+
     public String getNivel() { return nivel; }
+    public void setNivel(String nivel) { this.nivel = nivel; }
+
     public int getIntegrantes() { return integrantes; }
+    public void setIntegrantes(int integrantes) { this.integrantes = integrantes; }
 }
