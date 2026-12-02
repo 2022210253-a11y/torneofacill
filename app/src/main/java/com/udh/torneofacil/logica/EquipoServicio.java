@@ -8,7 +8,6 @@ import com.udh.torneofacil.model.EquipoDao;
 
 import java.util.List;
 
-
 public class EquipoServicio {
 
     public static final int OK = 0;
@@ -44,5 +43,21 @@ public class EquipoServicio {
 
     public void eliminar(Equipo equipo) {
         dao.eliminar(equipo);
+    }
+
+    public int actualizar(Equipo equipo, String nombre, String deporte, String nivel, int integrantes) {
+        if (integrantes < 5 || integrantes > 30) {
+            return INTEGRANTES_INVALIDOS;
+        }
+        Equipo otro = dao.buscarPorNombre(nombre);
+        if (otro != null && otro.getId() != equipo.getId()) {
+            return NOMBRE_REPETIDO;
+        }
+        equipo.setNombre(nombre);
+        equipo.setDeporte(deporte);
+        equipo.setNivel(nivel);
+        equipo.setIntegrantes(integrantes);
+        dao.actualizar(equipo);
+        return OK;
     }
 }

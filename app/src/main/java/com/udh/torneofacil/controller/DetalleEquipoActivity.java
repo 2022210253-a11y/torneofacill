@@ -1,5 +1,6 @@
 package com.udh.torneofacil.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -16,6 +17,7 @@ public class DetalleEquipoActivity extends AppCompatActivity {
 
     private EquipoServicio servicio;
     private Equipo equipo;
+    private int idEquipo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,8 +26,23 @@ public class DetalleEquipoActivity extends AppCompatActivity {
         setTitle(R.string.detalle_titulo);
 
         servicio = new EquipoServicio(this);
-        int id = getIntent().getIntExtra("id", -1);
-        equipo = servicio.buscarPorId(id);
+        idEquipo = getIntent().getIntExtra("id", -1);
+
+        Button btnEliminar = findViewById(R.id.btnEliminar);
+        btnEliminar.setOnClickListener(v -> confirmarEliminar());
+
+        findViewById(R.id.btnEditar).setOnClickListener(v -> {
+            Intent intent = new Intent(this, RegistroEquipoActivity.class);
+            intent.putExtra("id", equipo.getId());
+            startActivity(intent);
+        });
+    }
+
+    // se vuelve a cargar al regresar de editar, para mostrar los datos nuevos
+    @Override
+    protected void onResume() {
+        super.onResume();
+        equipo = servicio.buscarPorId(idEquipo);
 
         if (equipo == null) {
             finish();
@@ -39,9 +56,6 @@ public class DetalleEquipoActivity extends AppCompatActivity {
                 .setText(getString(R.string.detalle_nivel, equipo.getNivel()));
         ((TextView) findViewById(R.id.tvIntegrantesDetalle))
                 .setText(getString(R.string.detalle_integrantes, equipo.getIntegrantes()));
-
-        Button btnEliminar = findViewById(R.id.btnEliminar);
-        btnEliminar.setOnClickListener(v -> confirmarEliminar());
     }
 
     private void confirmarEliminar() {
