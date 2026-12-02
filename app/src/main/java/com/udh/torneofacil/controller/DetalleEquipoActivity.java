@@ -1,15 +1,21 @@
 package com.udh.torneofacil.controller;
 
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.udh.torneofacil.R;
+import com.udh.torneofacil.logica.EquipoServicio;
+import com.udh.torneofacil.model.Equipo;
 
 public class DetalleEquipoActivity extends AppCompatActivity {
 
-    private TextView tvNombreDetalle, tvDeporteDetalle, tvNivelDetalle, tvIntegrantesDetalle;
+    private EquipoServicio servicio;
+    private Equipo equipo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -17,20 +23,37 @@ public class DetalleEquipoActivity extends AppCompatActivity {
         setContentView(R.layout.activity_detalle_equipo);
         setTitle(R.string.detalle_titulo);
 
-        tvNombreDetalle = findViewById(R.id.tvNombreDetalle);
-        tvDeporteDetalle = findViewById(R.id.tvDeporteDetalle);
-        tvNivelDetalle = findViewById(R.id.tvNivelDetalle);
-        tvIntegrantesDetalle = findViewById(R.id.tvIntegrantesDetalle);
+        servicio = new EquipoServicio(this);
+        int id = getIntent().getIntExtra("id", -1);
+        equipo = servicio.buscarPorId(id);
 
-        // datos que mandó la lista con putExtra
-        String nombre = getIntent().getStringExtra("nombre");
-        String deporte = getIntent().getStringExtra("deporte");
-        String nivel = getIntent().getStringExtra("nivel");
-        int integrantes = getIntent().getIntExtra("integrantes", 0);
+        if (equipo == null) {
+            finish();
+            return;
+        }
 
-        tvNombreDetalle.setText(nombre);
-        tvDeporteDetalle.setText(getString(R.string.detalle_deporte, deporte));
-        tvNivelDetalle.setText(getString(R.string.detalle_nivel, nivel));
-        tvIntegrantesDetalle.setText(getString(R.string.detalle_integrantes, integrantes));
+        ((TextView) findViewById(R.id.tvNombreDetalle)).setText(equipo.getNombre());
+        ((TextView) findViewById(R.id.tvDeporteDetalle))
+                .setText(getString(R.string.detalle_deporte, equipo.getDeporte()));
+        ((TextView) findViewById(R.id.tvNivelDetalle))
+                .setText(getString(R.string.detalle_nivel, equipo.getNivel()));
+        ((TextView) findViewById(R.id.tvIntegrantesDetalle))
+                .setText(getString(R.string.detalle_integrantes, equipo.getIntegrantes()));
+
+        Button btnEliminar = findViewById(R.id.btnEliminar);
+        btnEliminar.setOnClickListener(v -> confirmarEliminar());
+    }
+
+    private void confirmarEliminar() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dialogo_eliminar_titulo)
+                .setMessage(R.string.dialogo_eliminar_mensaje)
+                .setNegativeButton(R.string.dialogo_cancelar, null)
+                .setPositiveButton(R.string.dialogo_confirmar, (dialogo, cual) -> {
+                    servicio.eliminar(equipo);
+                    Toast.makeText(this, R.string.msg_equipo_eliminado, Toast.LENGTH_SHORT).show();
+                    finish();
+                })
+                .show();
     }
 }

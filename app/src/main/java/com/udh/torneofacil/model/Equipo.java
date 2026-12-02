@@ -1,7 +1,13 @@
 package com.udh.torneofacil.model;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "equipo")
 public class Equipo {
 
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String nombre;
     private String deporte;
     private String nivel;
@@ -13,6 +19,9 @@ public class Equipo {
         this.nivel = nivel;
         this.integrantes = integrantes;
     }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
     public String getNombre() { return nombre; }
     public String getDeporte() { return deporte; }
