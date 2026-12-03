@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
         btnVerEquipos.setOnClickListener(v -> abrir(EquiposActivity.class));
         btnRegistrarEquipo.setOnClickListener(v -> abrir(RegistroEquipoActivity.class));
         btnProgramarPartido.setOnClickListener(v -> abrir(ProgramarPartidoActivity.class));
+        findViewById(R.id.btnVerPartidos).setOnClickListener(v -> abrir(PartidosActivity.class));
     }
 
     private void abrir(Class<?> destino) {
@@ -49,6 +50,9 @@ public class MainActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.menuPartido) {
             abrir(ProgramarPartidoActivity.class);
+            return true;
+        } else if (id == R.id.menuVerPartidos) {
+            abrir(PartidosActivity.class);
             return true;
         }
         return super.onOptionsItemSelected(item);

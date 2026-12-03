@@ -32,6 +32,9 @@
             android:name=".controller.DetalleEquipoActivity"
             android:parentActivityName=".controller.EquiposActivity" />
 
+        <activity
+            android:name=".controller.PartidosActivity"
+            android:parentActivityName=".controller.MainActivity" />
     </application>
 
 </manifest>

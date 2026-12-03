@@ -69,4 +69,8 @@
     <string name="dialogo_eliminar_mensaje">¿Seguro que quieres eliminar este equipo?</string>
     <string name="dialogo_cancelar">Cancelar</string>
     <string name="dialogo_confirmar">Eliminar</string>
+
+    <string name="partidos_titulo">Partidos programados</string>
+    <string name="partidos_vacio">Todavía no hay partidos programados</string>
+    <string name="btn_ver_partidos">Ver partidos</string>
 </resources>
