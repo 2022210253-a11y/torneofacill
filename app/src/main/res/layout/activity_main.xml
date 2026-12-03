@@ -41,4 +41,10 @@
         android:layout_height="wrap_content"
         android:text="@string/btn_programar_partido" />
 
+    <Button
+        android:id="@+id/btnVerPartidos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_ver_partidos" />
+
 </LinearLayout>
