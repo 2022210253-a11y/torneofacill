@@ -57,21 +57,21 @@ public class RegistroEquipoActivity extends AppCompatActivity {
             equipoEditar = servicio.buscarPorId(idEditar);
         }
         if (equipoEditar != null) {
-            setTitle(R.string.registro_titulo_editar);
-            btnGuardarEquipo.setText(R.string.btn_actualizar_equipo);
-            cbReglas.setChecked(true);
-            etNombreEquipo.setText(equipoEditar.getNombre());
-            etIntegrantes.setText(String.valueOf(equipoEditar.getIntegrantes()));
-            for (int i = 0; i < spDeporte.getCount(); i++) {
-                if (spDeporte.getItemAtPosition(i).toString().equals(equipoEditar.getDeporte())) {
-                    spDeporte.setSelection(i);
-                }
-            }
-            for (int i = 0; i < rgNivel.getChildCount(); i++) {
-                RadioButton rb = (RadioButton) rgNivel.getChildAt(i);
-                if (rb.getText().toString().equals(equipoEditar.getNivel())) {
-                    rb.setChecked(true);
-                }
+            cargarDatos(equipoEditar, adaptador);
+        }
+    }
+
+    private void cargarDatos(Equipo equipo, ArrayAdapter<CharSequence> adaptador) {
+        setTitle(R.string.registro_titulo_editar);
+        btnGuardarEquipo.setText(R.string.btn_actualizar_equipo);
+        cbReglas.setChecked(true);
+        etNombreEquipo.setText(equipo.getNombre());
+        etIntegrantes.setText(String.valueOf(equipo.getIntegrantes()));
+        spDeporte.setSelection(adaptador.getPosition(equipo.getDeporte()));
+        for (int i = 0; i < rgNivel.getChildCount(); i++) {
+            RadioButton rb = (RadioButton) rgNivel.getChildAt(i);
+            if (rb.getText().toString().equals(equipo.getNivel())) {
+                rb.setChecked(true);
             }
         }
     }
